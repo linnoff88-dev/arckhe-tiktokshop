@@ -1,707 +1,144 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 4: Vídeos 100% Automatizados (Sem Rosto) | TikTok Shop Academy 2025</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            primary: '#CDDC39',
-            accent: '#E040FB',
-            dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' }
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
           }
         }
-      }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
     }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #f8fafc !important; }
-    html:not(.dark) .bg-dark-800 { background-color: #ffffff !important; }
-    html:not(.dark) .bg-dark-700 { background-color: #f1f5f9 !important; }
-    html:not(.dark) .border-dark-600 { border-color: #e2e8f0 !important; }
-    html:not(.dark) .text-neutral-100 { color: #1e293b !important; }
-    html:not(.dark) .text-neutral-200 { color: #334155 !important; }
-    html:not(.dark) .text-neutral-300 { color: #475569 !important; }
-    html:not(.dark) .text-neutral-400 { color: #64748b !important; }
-  
+  })(); </script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Módulo 4: Vídeos 100% Automatizados (Sem Rosto) | TikTok Shop Academy 2025</title><script src="https://cdn.tailwindcss.com"></script><script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+colors: {
+primary: '#CDDC39',
+accent: '#E040FB',
+dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' }
+}
+}
+}
+}
+</script><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"><style>
+body { font-family: 'Inter', sans-serif; }
+.dark body { background-color: #111827; }
+html:not(.dark) body { background-color: #f8fafc; }
+html:not(.dark) .bg-dark-900 { background-color: #f8fafc !important; }
+html:not(.dark) .bg-dark-800 { background-color: #ffffff !important; }
+html:not(.dark) .bg-dark-700 { background-color: #f1f5f9 !important; }
+html:not(.dark) .border-dark-600 { border-color: #e2e8f0 !important; }
+html:not(.dark) .text-neutral-100 { color: #1e293b !important; }
+html:not(.dark) .text-neutral-200 { color: #334155 !important; }
+html:not(.dark) .text-neutral-300 { color: #475569 !important; }
+html:not(.dark) .text-neutral-400 { color: #64748b !important; }
+
 /* === ARCKHÉ Responsive === */
 @media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
+body { font-size: 15px; }
+.wrap, .container, .maxw { padding: 0 1rem; }
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.nav, .menu { flex-wrap: wrap; }
+.btn, .cta { width: 100%; text-align: center; }
+.hero, .banner { padding: 2rem 1rem; }
+table { display: block; overflow-x: auto; }
+pre { font-size: 0.8rem; overflow-x: auto; }
+img, video { max-width: 100%; height: auto; }
 }
 @media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
+body { font-size: 14px; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.btn, .cta { padding: 0.7rem 1rem; }
 }
 @media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+.wrap, .container { max-width: 1100px; margin: 0 auto; }
 }
 /* Viewport meta (se não existir) */
 
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <!-- Navigation -->
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <a href="../index.html" class="flex items-center space-x-2 text-neutral-400 hover:text-primary transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-          </svg>
-          <span>Voltar para Trilha</span>
-        </a>
-        <span class="text-emerald-400 font-semibold">Módulo 04</span>
-      </div>
-    </div>
-  </nav>
-
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- Header -->
-    <div class="text-center mb-12">
-      <span class="inline-block px-4 py-2 bg-emerald-500/20 text-emerald-400 rounded-full text-sm font-semibold mb-4">
-        MÓDULO 4 - VÍDEOS SEM ROSTO
-      </span>
-      <h1 class="text-4xl sm:text-5xl font-bold mb-4">🤖 Vídeos 100% Automatizados</h1>
-      <p class="text-xl text-neutral-400 max-w-2xl mx-auto">
-        Escala massiva com vídeos gerados por IA sem precisar aparecer.
-      </p>
-    </div>
-
-    <!-- Stats Banner -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-      <div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600">
-        <div class="text-2xl font-bold text-emerald-400">0</div>
-        <div class="text-xs text-neutral-400">Gravações Necessárias</div>
-      </div>
-      <div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600">
-        <div class="text-2xl font-bold text-violet-400">50+</div>
-        <div class="text-xs text-neutral-400">Vídeos/Dia Possíveis</div>
-      </div>
-      <div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600">
-        <div class="text-2xl font-bold text-pink-400">$5-20</div>
-        <div class="text-xs text-neutral-400">Por Vídeo</div>
-      </div>
-      <div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600">
-        <div class="text-2xl font-bold text-cyan-400">24/7</div>
-        <div class="text-xs text-neutral-400">Produçêo Contínua</div>
-      </div>
-    </div>
-
-    <!-- Seçêo 1: O que sêo Vídeos Faceless -->
-    <section class="mb-12">
-      <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-2xl p-8 border border-emerald-500/30">
-        <div class="flex items-center mb-6">
-          <span class="text-4xl mr-4">👻</span>
-          <div>
-            <h2 class="text-2xl font-bold text-emerald-400">O Que Sêo Vídeos "Faceless"?</h2>
-            <p class="text-neutral-400">Conteúdo 100% gerado sem aparecer no vídeo</p>
-          </div>
-        </div>
-
-        <p class="text-lg text-neutral-300 mb-6">
-          Vídeos <strong class="text-emerald-400">"faceless" (sem rosto)</strong> sêo conteúdos criados inteiramente
-          por IA: narraçêo gerada, imagens/vídeos de banco ou gerados, legendas automáticas. Você nêo aparece em nenhum momento.
-        </p>
-
-        <!-- Exemplos de formatos -->
-        <div class="grid md:grid-cols-3 gap-4 mb-6">
-          <div class="bg-dark-700/50 rounded-xl p-5 text-center">
-            <div class="text-3xl mb-3">📖</div>
-            <h4 class="font-bold text-neutral-100 mb-2">Narrados</h4>
-            <p class="text-sm text-neutral-400">Voz IA narrando sobre imagens/clips relevantes</p>
-          </div>
-          <div class="bg-dark-700/50 rounded-xl p-5 text-center">
-            <div class="text-3xl mb-3">🛍️</div>
-            <h4 class="font-bold text-neutral-100 mb-2">Produtos</h4>
-            <p class="text-sm text-neutral-400">Showcase de produtos com texto e música</p>
-          </div>
-          <div class="bg-dark-700/50 rounded-xl p-5 text-center">
-            <div class="text-3xl mb-3">💡</div>
-            <h4 class="font-bold text-neutral-100 mb-2">Motivacionais</h4>
-            <p class="text-sm text-neutral-400">Frases inspiradoras com visual impactante</p>
-          </div>
-        </div>
-
-        <!-- Vantagens -->
-        <div class="bg-emerald-900/20 p-6 rounded-xl border border-emerald-500/30">
-          <h4 class="font-bold text-emerald-400 mb-3">🚀 Por que Faceless Escala</h4>
-          <ul class="grid md:grid-cols-2 gap-4 text-neutral-300">
-            <li class="flex items-start">
-              <span class="text-emerald-400 mr-2">▸</span>
-              <span>Sem limite de produçêo (nêo depende de você)</span>
-            </li>
-            <li class="flex items-start">
-              <span class="text-emerald-400 mr-2">▸</span>
-              <span>Múltiplas contas/nichos simultaneamente</span>
-            </li>
-            <li class="flex items-start">
-              <span class="text-emerald-400 mr-2">▸</span>
-              <span>Custo por vídeo muito baixo</span>
-            </li>
-            <li class="flex items-start">
-              <span class="text-emerald-400 mr-2">▸</span>
-              <span>Ideal para afiliados e dropshippers</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Seçêo 2: Plataformas de Geraçêo -->
-    <section class="mb-12">
-      <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600">
-        <div class="flex items-center mb-6">
-          <span class="text-4xl mr-4">🛠️</span>
-          <div>
-            <h2 class="text-2xl font-bold text-neutral-100">Plataformas de Geraçêo de Vídeo</h2>
-            <p class="text-neutral-400">Ferramentas para criar conteúdo sem rosto</p>
-          </div>
-        </div>
-
-        <div class="space-y-6">
-          <!-- kie.ai -->
-          <div class="bg-gradient-to-br from-violet-900/30 to-dark-700 rounded-xl p-6 border border-violet-500/30">
-            <div class="flex items-center mb-4">
-              <span class="text-3xl mr-3">🎬</span>
-              <div>
-                <h3 class="text-xl font-bold text-violet-400">kie.ai</h3>
-                <p class="text-sm text-neutral-400">Geraçêo de vídeo text-to-video</p>
-              </div>
-            </div>
-            <div class="grid md:grid-cols-2 gap-4">
-              <div>
-                <p class="text-sm text-neutral-300 mb-3">Funcionalidades:</p>
-                <ul class="space-y-1 text-sm text-neutral-400">
-                  <li>• Texto → Vídeo completo</li>
-                  <li>• Estilos visuais variados</li>
-                  <li>• Narraçêo automática</li>
-                  <li>• API para automaçêo</li>
-                </ul>
-              </div>
-              <div>
-                <p class="text-sm text-neutral-300 mb-3">Melhor para:</p>
-                <ul class="space-y-1 text-sm text-neutral-400">
-                  <li>• Vídeos educacionais</li>
-                  <li>• Conteúdo motivacional</li>
-                  <li>• Storytime narrado</li>
-                  <li>• Explicações de produto</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- fal.ai -->
-          <div class="bg-gradient-to-br from-cyan-900/30 to-dark-700 rounded-xl p-6 border border-cyan-500/30">
-            <div class="flex items-center mb-4">
-              <span class="text-3xl mr-3">⚡</span>
-              <div>
-                <h3 class="text-xl font-bold text-cyan-400">fal.ai</h3>
-                <p class="text-sm text-neutral-400">Infraestrutura de IA escalável</p>
-              </div>
-            </div>
-            <div class="grid md:grid-cols-2 gap-4">
-              <div>
-                <p class="text-sm text-neutral-300 mb-3">Funcionalidades:</p>
-                <ul class="space-y-1 text-sm text-neutral-400">
-                  <li>• Múltiplos modelos de IA</li>
-                  <li>• API serverless</li>
-                  <li>• Geraçêo de imagem/vídeo</li>
-                  <li>• Preço por uso</li>
-                </ul>
-              </div>
-              <div>
-                <p class="text-sm text-neutral-300 mb-3">Melhor para:</p>
-                <ul class="space-y-1 text-sm text-neutral-400">
-                  <li>• Desenvolvedores</li>
-                  <li>• Automaçêo avançada</li>
-                  <li>• Volume alto</li>
-                  <li>• Customizaçêo total</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- replicate.com -->
-          <div class="bg-gradient-to-br from-orange-900/30 to-dark-700 rounded-xl p-6 border border-orange-500/30">
-            <div class="flex items-center mb-4">
-              <span class="text-3xl mr-3">🔄</span>
-              <div>
-                <h3 class="text-xl font-bold text-orange-400">replicate.com</h3>
-                <p class="text-sm text-neutral-400">Hub de modelos de IA</p>
-              </div>
-            </div>
-            <div class="grid md:grid-cols-2 gap-4">
-              <div>
-                <p class="text-sm text-neutral-300 mb-3">Funcionalidades:</p>
-                <ul class="space-y-1 text-sm text-neutral-400">
-                  <li>• 1000+ modelos disponíveis</li>
-                  <li>• Stable Video Diffusion</li>
-                  <li>• Geraçêo de áudio/voz</li>
-                  <li>• Pay per prediction</li>
-                </ul>
-              </div>
-              <div>
-                <p class="text-sm text-neutral-300 mb-3">Melhor para:</p>
-                <ul class="space-y-1 text-sm text-neutral-400">
-                  <li>• Experimentaçêo</li>
-                  <li>• B-roll gerado por IA</li>
-                  <li>• Combinaçêo de modelos</li>
-                  <li>• Projetos únicos</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Seçêo 3: Tipos de Vídeo Faceless -->
-    <section class="mb-12">
-      <div class="bg-gradient-to-br from-pink-900/30 to-dark-800 rounded-2xl p-8 border border-pink-500/30">
-        <div class="flex items-center mb-6">
-          <span class="text-4xl mr-4">📋</span>
-          <div>
-            <h2 class="text-2xl font-bold text-pink-400">Tipos de Vídeo Faceless que Funcionam</h2>
-            <p class="text-neutral-400">Formatos comprovados para TikTok Shop</p>
-          </div>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6">
-          <!-- Tipo 1 -->
-          <div class="bg-dark-700/50 rounded-xl p-6">
-            <div class="flex items-center mb-3">
-              <span class="text-2xl mr-3">🎤</span>
-              <h4 class="font-bold text-neutral-100">Vídeos Narrados</h4>
-            </div>
-            <p class="text-sm text-neutral-400 mb-3">Voz IA narrando sobre B-roll ou imagens</p>
-            <div class="bg-dark-800 rounded-lg p-3 text-sm">
-              <p class="text-pink-400 font-semibold mb-1">Estrutura:</p>
-              <p class="text-neutral-300">Hook de 3s → Problema → Soluçêo (produto) → Benefícios → CTA</p>
-            </div>
-            <p class="text-xs text-neutral-500 mt-3">Ex: "Você sabia que..." + imagens do produto em uso</p>
-          </div>
-
-          <!-- Tipo 2 -->
-          <div class="bg-dark-700/50 rounded-xl p-6">
-            <div class="flex items-center mb-3">
-              <span class="text-2xl mr-3">🛒</span>
-              <h4 class="font-bold text-neutral-100">Product Showcase</h4>
-            </div>
-            <p class="text-sm text-neutral-400 mb-3">Fotos/vídeos do produto com texto overlay</p>
-            <div class="bg-dark-800 rounded-lg p-3 text-sm">
-              <p class="text-pink-400 font-semibold mb-1">Estrutura:</p>
-              <p class="text-neutral-300">Produto em açêo → Texto com benefícios → Preço → Link</p>
-            </div>
-            <p class="text-xs text-neutral-500 mt-3">Ex: Slideshow de produto com música trending</p>
-          </div>
-
-          <!-- Tipo 3 -->
-          <div class="bg-dark-700/50 rounded-xl p-6">
-            <div class="flex items-center mb-3">
-              <span class="text-2xl mr-3">✨</span>
-              <h4 class="font-bold text-neutral-100">Antes/Depois</h4>
-            </div>
-            <p class="text-sm text-neutral-400 mb-3">Transformaçêo com resultados visuais</p>
-            <div class="bg-dark-800 rounded-lg p-3 text-sm">
-              <p class="text-pink-400 font-semibold mb-1">Estrutura:</p>
-              <p class="text-neutral-300">"Antes" (problema) → Uso do produto → "Depois" (resultado)</p>
-            </div>
-            <p class="text-xs text-neutral-500 mt-3">Ex: Skincare, limpeza, organizaçêo</p>
-          </div>
-
-          <!-- Tipo 4 -->
-          <div class="bg-dark-700/50 rounded-xl p-6">
-            <div class="flex items-center mb-3">
-              <span class="text-2xl mr-3">📝</span>
-              <h4 class="font-bold text-neutral-100">Listicle/Top X</h4>
-            </div>
-            <p class="text-sm text-neutral-400 mb-3">Lista de produtos/dicas com contagem</p>
-            <div class="bg-dark-800 rounded-lg p-3 text-sm">
-              <p class="text-pink-400 font-semibold mb-1">Estrutura:</p>
-              <p class="text-neutral-300">"5 produtos que..." → #5, #4, #3, #2, #1 (melhor)</p>
-            </div>
-            <p class="text-xs text-neutral-500 mt-3">Ex: "5 gadgets que você PRECISA"</p>
-          </div>
-
-          <!-- Tipo 5 -->
-          <div class="bg-dark-700/50 rounded-xl p-6">
-            <div class="flex items-center mb-3">
-              <span class="text-2xl mr-3">💭</span>
-              <h4 class="font-bold text-neutral-100">Motivacional/Educacional</h4>
-            </div>
-            <p class="text-sm text-neutral-400 mb-3">Frases inspiradoras ou dicas rápidas</p>
-            <div class="bg-dark-800 rounded-lg p-3 text-sm">
-              <p class="text-pink-400 font-semibold mb-1">Estrutura:</p>
-              <p class="text-neutral-300">Frase impactante → Expansêo → Call to action suave</p>
-            </div>
-            <p class="text-xs text-neutral-500 mt-3">Ex: Dicas de produtividade, mindset</p>
-          </div>
-
-          <!-- Tipo 6 -->
-          <div class="bg-dark-700/50 rounded-xl p-6">
-            <div class="flex items-center mb-3">
-              <span class="text-2xl mr-3">🎬</span>
-              <h4 class="font-bold text-neutral-100">B-Roll Automático</h4>
-            </div>
-            <p class="text-sm text-neutral-400 mb-3">Clips de banco com narraçêo/texto</p>
-            <div class="bg-dark-800 rounded-lg p-3 text-sm">
-              <p class="text-pink-400 font-semibold mb-1">Estrutura:</p>
-              <p class="text-neutral-300">Hook visual → Storytelling → Produto como soluçêo</p>
-            </div>
-            <p class="text-xs text-neutral-500 mt-3">Ex: Cenas de estilo de vida + produto</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Seçêo 4: Workflow Automatizado -->
-    <section class="mb-12">
-      <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600">
-        <div class="flex items-center mb-6">
-          <span class="text-4xl mr-4">⚙️</span>
-          <div>
-            <h2 class="text-2xl font-bold text-neutral-100">Workflow de Produçêo Automatizada</h2>
-            <p class="text-neutral-400">Do roteiro ao vídeo final sem intervençêo</p>
-          </div>
-        </div>
-
-        <!-- Fluxo -->
-        <div class="bg-dark-700/50 rounded-xl p-6 mb-6">
-          <div class="space-y-6">
-            <div class="flex items-start">
-              <div class="w-12 h-12 bg-violet-500 rounded-full flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">1</div>
-              <div class="flex-1 bg-dark-800 rounded-xl p-4">
-                <h4 class="font-bold text-violet-400">Input: Ideia/Produto</h4>
-                <p class="text-sm text-neutral-400">Google Sheets com nome do produto, benefícios, público</p>
-              </div>
-            </div>
-
-            <div class="flex items-start">
-              <div class="w-12 h-12 bg-pink-500 rounded-full flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">2</div>
-              <div class="flex-1 bg-dark-800 rounded-xl p-4">
-                <h4 class="font-bold text-pink-400">n8n: Gera Roteiro</h4>
-                <p class="text-sm text-neutral-400">ChatGPT/Claude cria roteiro narrado + prompts de imagem</p>
-              </div>
-            </div>
-
-            <div class="flex items-start">
-              <div class="w-12 h-12 bg-cyan-500 rounded-full flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">3</div>
-              <div class="flex-1 bg-dark-800 rounded-xl p-4">
-                <h4 class="font-bold text-cyan-400">Gera Narraçêo</h4>
-                <p class="text-sm text-neutral-400">ElevenLabs ou voz nativa da ferramenta transforma texto em áudio</p>
-              </div>
-            </div>
-
-            <div class="flex items-start">
-              <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">4</div>
-              <div class="flex-1 bg-dark-800 rounded-xl p-4">
-                <h4 class="font-bold text-emerald-400">Gera/Busca Visual</h4>
-                <p class="text-sm text-neutral-400">IA gera imagens ou busca B-roll em Pexels/Pixabay automaticamente</p>
-              </div>
-            </div>
-
-            <div class="flex items-start">
-              <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">5</div>
-              <div class="flex-1 bg-dark-800 rounded-xl p-4">
-                <h4 class="font-bold text-orange-400">Monta Vídeo</h4>
-                <p class="text-sm text-neutral-400">kie.ai ou similar combina áudio + visual + legendas</p>
-              </div>
-            </div>
-
-            <div class="flex items-start">
-              <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-dark-900 font-bold mr-4 flex-shrink-0">6</div>
-              <div class="flex-1 bg-dark-800 rounded-xl p-4">
-                <h4 class="font-bold text-primary">Output: Vídeo Pronto</h4>
-                <p class="text-sm text-neutral-400">Upload automático para Google Drive + notificaçêo</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tempo e custo -->
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="bg-emerald-900/20 p-6 rounded-xl border border-emerald-500/30">
-            <h4 class="font-bold text-emerald-400 mb-3">⏱️ Tempo por Vídeo</h4>
-            <ul class="space-y-2 text-sm text-neutral-300">
-              <li class="flex justify-between">
-                <span>Roteiro (IA)</span>
-                <span class="text-emerald-400">~30s</span>
-              </li>
-              <li class="flex justify-between">
-                <span>Narraçêo (TTS)</span>
-                <span class="text-emerald-400">~1min</span>
-              </li>
-              <li class="flex justify-between">
-                <span>Visual (busca/geraçêo)</span>
-                <span class="text-emerald-400">~2min</span>
-              </li>
-              <li class="flex justify-between">
-                <span>Renderizaçêo</span>
-                <span class="text-emerald-400">~3-5min</span>
-              </li>
-              <li class="flex justify-between border-t border-dark-600 pt-2 mt-2">
-                <span class="font-bold">Total</span>
-                <span class="text-emerald-400 font-bold">~7-8min</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="bg-violet-900/20 p-6 rounded-xl border border-violet-500/30">
-            <h4 class="font-bold text-violet-400 mb-3">💰 Custo por Vídeo</h4>
-            <ul class="space-y-2 text-sm text-neutral-300">
-              <li class="flex justify-between">
-                <span>ChatGPT (roteiro)</span>
-                <span class="text-violet-400">~$0.01</span>
-              </li>
-              <li class="flex justify-between">
-                <span>ElevenLabs (voz)</span>
-                <span class="text-violet-400">~$0.50</span>
-              </li>
-              <li class="flex justify-between">
-                <span>Visual (geraçêo/stock)</span>
-                <span class="text-violet-400">~$0-2</span>
-              </li>
-              <li class="flex justify-between">
-                <span>Renderizaçêo (plataforma)</span>
-                <span class="text-violet-400">~$1-3</span>
-              </li>
-              <li class="flex justify-between border-t border-dark-600 pt-2 mt-2">
-                <span class="font-bold">Total</span>
-                <span class="text-violet-400 font-bold">$2-6/vídeo</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Seçêo 5: Diferencial para Afiliados -->
-    <section class="mb-12">
-      <div class="bg-gradient-to-br from-orange-900/30 to-dark-800 rounded-2xl p-8 border border-orange-500/30">
-        <div class="flex items-center mb-6">
-          <span class="text-4xl mr-4">🎯</span>
-          <div>
-            <h2 class="text-2xl font-bold text-orange-400">Por Que Faceless é Ideal para Afiliados</h2>
-            <p class="text-neutral-400">Escala massiva com custo controlado</p>
-          </div>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-6 mb-6">
-          <div class="bg-dark-700/50 rounded-xl p-6">
-            <h3 class="font-bold text-emerald-400 mb-4">✓ Vantagens para Afiliados</h3>
-            <ul class="space-y-3 text-sm text-neutral-300">
-              <li class="flex items-start">
-                <span class="text-emerald-400 mr-2">▸</span>
-                <span><strong>Múltiplos nichos</strong> - Nêo está preso à sua imagem</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-emerald-400 mr-2">▸</span>
-                <span><strong>Múltiplas contas</strong> - Pode ter 5, 10, 20 contas</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-emerald-400 mr-2">▸</span>
-                <span><strong>Testes rápidos</strong> - Testar produtos sem comprometer marca</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-emerald-400 mr-2">▸</span>
-                <span><strong>Volume</strong> - 50+ vídeos/dia possível</span>
-              </li>
-              <li class="flex items-start">
-                <span class="text-emerald-400 mr-2">▸</span>
-                <span><strong>Custo fixo baixo</strong> - Paga por vídeo, nêo por hora</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="bg-dark-700/50 rounded-xl p-6">
-            <h3 class="font-bold text-orange-400 mb-4">📊 Matemática do Afiliado Faceless</h3>
-            <div class="space-y-4 text-sm">
-              <div class="bg-dark-800 rounded-lg p-3">
-                <p class="text-neutral-400">Custo por vídeo:</p>
-                <p class="text-xl font-bold text-neutral-100">$5</p>
-              </div>
-              <div class="bg-dark-800 rounded-lg p-3">
-                <p class="text-neutral-400">Vídeos por dia:</p>
-                <p class="text-xl font-bold text-neutral-100">20</p>
-              </div>
-              <div class="bg-dark-800 rounded-lg p-3">
-                <p class="text-neutral-400">Custo mensal:</p>
-                <p class="text-xl font-bold text-neutral-100">$3.000</p>
-              </div>
-              <div class="bg-orange-900/30 rounded-lg p-3 border border-orange-500/30">
-                <p class="text-neutral-400">Se 1% viraliza e converte:</p>
-                <p class="text-xl font-bold text-orange-400">600 vídeos × 1% = 6 virais</p>
-                <p class="text-sm text-neutral-400">= Potencial de R$10-50K+ de comissêo</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Alerta -->
-        <div class="bg-yellow-900/20 p-6 rounded-xl border border-yellow-500/30">
-          <h4 class="font-bold text-yellow-400 mb-3">⚠️ Atençêo: Qualidade > Quantidade</h4>
-          <p class="text-neutral-300">
-            Faceless em escala funciona, mas <strong>nêo dispense a estratégia</strong>. Vídeos ruins em volume
-            nêo convertem. O diferencial está em roteiros bem feitos, timing de trends e seleçêo de produtos.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Seçêo 6: Ferramentas de Apoio -->
-    <section class="mb-12">
-      <div class="bg-dark-800 rounded-2xl p-8 border border-dark-600">
-        <div class="flex items-center mb-6">
-          <span class="text-4xl mr-4">🧰</span>
-          <div>
-            <h2 class="text-2xl font-bold text-neutral-100">Ferramentas de Apoio</h2>
-            <p class="text-neutral-400">Complementos para produçêo faceless</p>
-          </div>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-4">
-          <!-- ElevenLabs -->
-          <div class="bg-dark-700/50 rounded-xl p-5">
-            <div class="text-2xl mb-3">🎤</div>
-            <h4 class="font-bold text-violet-400 mb-2">ElevenLabs</h4>
-            <p class="text-sm text-neutral-400">Vozes ultra-realistas em português. Clonagem de voz disponível.</p>
-          </div>
-
-          <!-- Pexels/Pixabay -->
-          <div class="bg-dark-700/50 rounded-xl p-5">
-            <div class="text-2xl mb-3">📷</div>
-            <h4 class="font-bold text-cyan-400 mb-2">Pexels/Pixabay</h4>
-            <p class="text-sm text-neutral-400">Banco de vídeos gratuitos. API disponível para automaçêo.</p>
-          </div>
-
-          <!-- Runway -->
-          <div class="bg-dark-700/50 rounded-xl p-5">
-            <div class="text-2xl mb-3">🎬</div>
-            <h4 class="font-bold text="pink-400" mb-2">Runway ML</h4>
-            <p class="text-sm text-neutral-400">Geraçêo de vídeo avançada. Remove fundos, gera cenas.</p>
-          </div>
-
-          <!-- Midjourney -->
-          <div class="bg-dark-700/50 rounded-xl p-5">
-            <div class="text-2xl mb-3">🎨</div>
-            <h4 class="font-bold text-orange-400 mb-2">Midjourney/DALL-E</h4>
-            <p class="text-sm text-neutral-400">Geraçêo de imagens para thumbnails e cenas estáticas.</p>
-          </div>
-
-          <!-- Descript -->
-          <div class="bg-dark-700/50 rounded-xl p-5">
-            <div class="text-2xl mb-3">✂️</div>
-            <h4 class="font-bold text-emerald-400 mb-2">Descript</h4>
-            <p class="text-sm text-neutral-400">Ediçêo de vídeo baseada em texto. Legendas automáticas.</p>
-          </div>
-
-          <!-- Canva -->
-          <div class="bg-dark-700/50 rounded-xl p-5">
-            <div class="text-2xl mb-3">🖼️</div>
-            <h4 class="font-bold text-blue-400 mb-2">Canva Video</h4>
-            <p class="text-sm text-neutral-400">Ediçêo fácil com templates. Bom para iniciantes.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Resumo Final -->
-    <section class="mb-12">
-      <div class="bg-primary/10 rounded-2xl p-8 border border-primary/30">
-        <h2 class="text-2xl font-bold text-primary mb-6 text-center">✅ Checklist de Vídeos Faceless</h2>
-
-        <div class="grid md:grid-cols-2 gap-6 mb-8">
-          <div class="space-y-3">
-            <div class="flex items-center bg-dark-800/50 p-3 rounded-lg">
-              <input type="checkbox" class="mr-3 w-5 h-5 accent-primary">
-              <span class="text-neutral-300">Conta em plataforma de geraçêo</span>
-            </div>
-            <div class="flex items-center bg-dark-800/50 p-3 rounded-lg">
-              <input type="checkbox" class="mr-3 w-5 h-5 accent-primary">
-              <span class="text-neutral-300">ElevenLabs ou TTS configurado</span>
-            </div>
-            <div class="flex items-center bg-dark-800/50 p-3 rounded-lg">
-              <input type="checkbox" class="mr-3 w-5 h-5 accent-primary">
-              <span class="text-neutral-300">Fonte de B-roll definida</span>
-            </div>
-            <div class="flex items-center bg-dark-800/50 p-3 rounded-lg">
-              <input type="checkbox" class="mr-3 w-5 h-5 accent-primary">
-              <span class="text-neutral-300">Templates de roteiro faceless</span>
-            </div>
-          </div>
-          <div class="space-y-3">
-            <div class="flex items-center bg-dark-800/50 p-3 rounded-lg">
-              <input type="checkbox" class="mr-3 w-5 h-5 accent-primary">
-              <span class="text-neutral-300">Workflow n8n/Make montado</span>
-            </div>
-            <div class="flex items-center bg-dark-800/50 p-3 rounded-lg">
-              <input type="checkbox" class="mr-3 w-5 h-5 accent-primary">
-              <span class="text-neutral-300">Primeiro batch de teste (10 vídeos)</span>
-            </div>
-            <div class="flex items-center bg-dark-800/50 p-3 rounded-lg">
-              <input type="checkbox" class="mr-3 w-5 h-5 accent-primary">
-              <span class="text-neutral-300">Custo por vídeo calculado</span>
-            </div>
-            <div class="flex items-center bg-dark-800/50 p-3 rounded-lg">
-              <input type="checkbox" class="mr-3 w-5 h-5 accent-primary">
-              <span class="text-neutral-300">Meta de volume definida</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="text-center">
-          <a href="../index.html" class="inline-flex items-center space-x-2 px-6 py-3 bg-primary text-dark-900 rounded-lg font-bold hover:bg-primary/90 transition-colors">
-            <span>Voltar para o Curso</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-dark-900 border-t border-dark-700 py-8">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <p class="text-neutral-500 text-sm">
-        TikTok Shop Academy 2025 - Módulo 4: Vídeos 100% Automatizados (Sem Rosto)
-      </p>
-    </div>
-  </footer>
-
-  <script>
-    if (localStorage.getItem('color-theme') === 'light') {
-      document.documentElement.classList.remove('dark');
-    } else {
-      document.documentElement.classList.add('dark');
+/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style></head><body class="bg-dark-900 text-neutral-100 min-h-screen"><!-- Navigation --><nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"><div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-16"><a href="../index.html" class="flex items-center space-x-2 text-neutral-400 hover:text-primary transition-colors"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg><span>Voltar para Trilha</span></a><span class="text-emerald-400 font-semibold">Módulo 04</span></div></div></nav><main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"><!-- Header --><div class="text-center mb-12"><span class="inline-block px-4 py-2 bg-emerald-500/20 text-emerald-400 rounded-full text-sm font-semibold mb-4">
+MÓDULO 4 - VÍDEOS SEM ROSTO
+</span><h1 class="text-4xl sm:text-5xl font-bold mb-4">🤖 Vídeos 100% Automatizados</h1><p class="text-xl text-neutral-400 max-w-2xl mx-auto">
+Escala massiva com vídeos gerados por IA sem precisar aparecer.
+</p></div><!-- Stats Banner --><div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12"><div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600"><div class="text-2xl font-bold text-emerald-400">0</div><div class="text-xs text-neutral-400">Gravações Necessárias</div></div><div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600"><div class="text-2xl font-bold text-violet-400">50+</div><div class="text-xs text-neutral-400">Vídeos/Dia Possíveis</div></div><div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600"><div class="text-2xl font-bold text-pink-400">$5-20</div><div class="text-xs text-neutral-400">Por Vídeo</div></div><div class="bg-dark-800 rounded-xl p-4 text-center border border-dark-600"><div class="text-2xl font-bold text-cyan-400">24/7</div><div class="text-xs text-neutral-400">Produção Contínua</div></div></div><!-- Seção 1: O que são Vídeos Faceless --><section class="mb-12"><div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-2xl p-8 border border-emerald-500/30"><div class="flex items-center mb-6"><span class="text-4xl mr-4">👻</span><div><h2 class="text-2xl font-bold text-emerald-400">O Que São Vídeos "Faceless"?</h2><p class="text-neutral-400">Conteúdo 100% gerado sem aparecer no vídeo</p></div></div><p class="text-lg text-neutral-300 mb-6">
+Vídeos <strong class="text-emerald-400">"faceless" (sem rosto)</strong> são conteúdos criados inteiramente
+por IA: narração gerada, imagens/vídeos de banco ou gerados, legendas automáticas. Você não aparece em nenhum momento.
+</p><!-- Exemplos de formatos --><div class="grid md:grid-cols-3 gap-4 mb-6"><div class="bg-dark-700/50 rounded-xl p-5 text-center"><div class="text-3xl mb-3">📖</div><h4 class="font-bold text-neutral-100 mb-2">Narrados</h4><p class="text-sm text-neutral-400">Voz IA narrando sobre imagens/clips relevantes</p></div><div class="bg-dark-700/50 rounded-xl p-5 text-center"><div class="text-3xl mb-3">🛍️</div><h4 class="font-bold text-neutral-100 mb-2">Produtos</h4><p class="text-sm text-neutral-400">Showcase de produtos com texto e música</p></div><div class="bg-dark-700/50 rounded-xl p-5 text-center"><div class="text-3xl mb-3">💡</div><h4 class="font-bold text-neutral-100 mb-2">Motivacionais</h4><p class="text-sm text-neutral-400">Frases inspiradoras com visual impactante</p></div></div><!-- Vantagens --><div class="bg-emerald-900/20 p-6 rounded-xl border border-emerald-500/30"><h4 class="font-bold text-emerald-400 mb-3">🚀 Por que Faceless Escala</h4><ul class="grid md:grid-cols-2 gap-4 text-neutral-300"><li class="flex items-start"><span class="text-emerald-400 mr-2">▸</span><span>Sem limite de produção (não depende de você)</span></li><li class="flex items-start"><span class="text-emerald-400 mr-2">▸</span><span>Múltiplas contas/nichos simultaneamente</span></li><li class="flex items-start"><span class="text-emerald-400 mr-2">▸</span><span>Custo por vídeo muito baixo</span></li><li class="flex items-start"><span class="text-emerald-400 mr-2">▸</span><span>Ideal para afiliados e dropshippers</span></li></ul></div></div></section><!-- Seção 2: Plataformas de Geração --><section class="mb-12"><div class="bg-dark-800 rounded-2xl p-8 border border-dark-600"><div class="flex items-center mb-6"><span class="text-4xl mr-4">🛠️</span><div><h2 class="text-2xl font-bold text-neutral-100">Plataformas de Geração de Vídeo</h2><p class="text-neutral-400">Ferramentas para criar conteúdo sem rosto</p></div></div><div class="space-y-6"><!-- kie.ai --><div class="bg-gradient-to-br from-violet-900/30 to-dark-700 rounded-xl p-6 border border-violet-500/30"><div class="flex items-center mb-4"><span class="text-3xl mr-3">🎬</span><div><h3 class="text-xl font-bold text-violet-400">kie.ai</h3><p class="text-sm text-neutral-400">Geração de vídeo text-to-video</p></div></div><div class="grid md:grid-cols-2 gap-4"><div><p class="text-sm text-neutral-300 mb-3">Funcionalidades:</p><ul class="space-y-1 text-sm text-neutral-400"><li>• Texto → Vídeo completo</li><li>• Estilos visuais variados</li><li>• Narração automática</li><li>• API para automação</li></ul></div><div><p class="text-sm text-neutral-300 mb-3">Melhor para:</p><ul class="space-y-1 text-sm text-neutral-400"><li>• Vídeos educacionais</li><li>• Conteúdo motivacional</li><li>• Storytime narrado</li><li>• Explicações de produto</li></ul></div></div></div><!-- fal.ai --><div class="bg-gradient-to-br from-cyan-900/30 to-dark-700 rounded-xl p-6 border border-cyan-500/30"><div class="flex items-center mb-4"><span class="text-3xl mr-3">⚡</span><div><h3 class="text-xl font-bold text-cyan-400">fal.ai</h3><p class="text-sm text-neutral-400">Infraestrutura de IA escalável</p></div></div><div class="grid md:grid-cols-2 gap-4"><div><p class="text-sm text-neutral-300 mb-3">Funcionalidades:</p><ul class="space-y-1 text-sm text-neutral-400"><li>• Múltiplos modelos de IA</li><li>• API serverless</li><li>• Geração de imagem/vídeo</li><li>• Preço por uso</li></ul></div><div><p class="text-sm text-neutral-300 mb-3">Melhor para:</p><ul class="space-y-1 text-sm text-neutral-400"><li>• Desenvolvedores</li><li>• Automação avançada</li><li>• Volume alto</li><li>• Customização total</li></ul></div></div></div><!-- replicate.com --><div class="bg-gradient-to-br from-orange-900/30 to-dark-700 rounded-xl p-6 border border-orange-500/30"><div class="flex items-center mb-4"><span class="text-3xl mr-3">🔄</span><div><h3 class="text-xl font-bold text-orange-400">replicate.com</h3><p class="text-sm text-neutral-400">Hub de modelos de IA</p></div></div><div class="grid md:grid-cols-2 gap-4"><div><p class="text-sm text-neutral-300 mb-3">Funcionalidades:</p><ul class="space-y-1 text-sm text-neutral-400"><li>• 1000+ modelos disponíveis</li><li>• Stable Video Diffusion</li><li>• Geração de áudio/voz</li><li>• Pay per prediction</li></ul></div><div><p class="text-sm text-neutral-300 mb-3">Melhor para:</p><ul class="space-y-1 text-sm text-neutral-400"><li>• Experimentação</li><li>• B-roll gerado por IA</li><li>• Combinação de modelos</li><li>• Projetos únicos</li></ul></div></div></div></div></div></section><!-- Seção 3: Tipos de Vídeo Faceless --><section class="mb-12"><div class="bg-gradient-to-br from-pink-900/30 to-dark-800 rounded-2xl p-8 border border-pink-500/30"><div class="flex items-center mb-6"><span class="text-4xl mr-4">📋</span><div><h2 class="text-2xl font-bold text-pink-400">Tipos de Vídeo Faceless que Funcionam</h2><p class="text-neutral-400">Formatos comprovados para TikTok Shop</p></div></div><div class="grid md:grid-cols-2 gap-6"><!-- Tipo 1 --><div class="bg-dark-700/50 rounded-xl p-6"><div class="flex items-center mb-3"><span class="text-2xl mr-3">🎤</span><h4 class="font-bold text-neutral-100">Vídeos Narrados</h4></div><p class="text-sm text-neutral-400 mb-3">Voz IA narrando sobre B-roll ou imagens</p><div class="bg-dark-800 rounded-lg p-3 text-sm"><p class="text-pink-400 font-semibold mb-1">Estrutura:</p><p class="text-neutral-300">Hook de 3s → Problema → Solução (produto) → Benefícios → CTA</p></div><p class="text-xs text-neutral-500 mt-3">Ex: "Você sabia que..." + imagens do produto em uso</p></div><!-- Tipo 2 --><div class="bg-dark-700/50 rounded-xl p-6"><div class="flex items-center mb-3"><span class="text-2xl mr-3">🛒</span><h4 class="font-bold text-neutral-100">Product Showcase</h4></div><p class="text-sm text-neutral-400 mb-3">Fotos/vídeos do produto com texto overlay</p><div class="bg-dark-800 rounded-lg p-3 text-sm"><p class="text-pink-400 font-semibold mb-1">Estrutura:</p><p class="text-neutral-300">Produto em ação → Texto com benefícios → Preço → Link</p></div><p class="text-xs text-neutral-500 mt-3">Ex: Slideshow de produto com música trending</p></div><!-- Tipo 3 --><div class="bg-dark-700/50 rounded-xl p-6"><div class="flex items-center mb-3"><span class="text-2xl mr-3">✨</span><h4 class="font-bold text-neutral-100">Antes/Depois</h4></div><p class="text-sm text-neutral-400 mb-3">Transformação com resultados visuais</p><div class="bg-dark-800 rounded-lg p-3 text-sm"><p class="text-pink-400 font-semibold mb-1">Estrutura:</p><p class="text-neutral-300">"Antes" (problema) → Uso do produto → "Depois" (resultado)</p></div><p class="text-xs text-neutral-500 mt-3">Ex: Skincare, limpeza, organização</p></div><!-- Tipo 4 --><div class="bg-dark-700/50 rounded-xl p-6"><div class="flex items-center mb-3"><span class="text-2xl mr-3">📝</span><h4 class="font-bold text-neutral-100">Listicle/Top X</h4></div><p class="text-sm text-neutral-400 mb-3">Lista de produtos/dicas com contagem</p><div class="bg-dark-800 rounded-lg p-3 text-sm"><p class="text-pink-400 font-semibold mb-1">Estrutura:</p><p class="text-neutral-300">"5 produtos que..." → #5, #4, #3, #2, #1 (melhor)</p></div><p class="text-xs text-neutral-500 mt-3">Ex: "5 gadgets que você PRECISA"</p></div><!-- Tipo 5 --><div class="bg-dark-700/50 rounded-xl p-6"><div class="flex items-center mb-3"><span class="text-2xl mr-3">💭</span><h4 class="font-bold text-neutral-100">Motivacional/Educacional</h4></div><p class="text-sm text-neutral-400 mb-3">Frases inspiradoras ou dicas rápidas</p><div class="bg-dark-800 rounded-lg p-3 text-sm"><p class="text-pink-400 font-semibold mb-1">Estrutura:</p><p class="text-neutral-300">Frase impactante → Expansão → Call to action suave</p></div><p class="text-xs text-neutral-500 mt-3">Ex: Dicas de produtividade, mindset</p></div><!-- Tipo 6 --><div class="bg-dark-700/50 rounded-xl p-6"><div class="flex items-center mb-3"><span class="text-2xl mr-3">🎬</span><h4 class="font-bold text-neutral-100">B-Roll Automático</h4></div><p class="text-sm text-neutral-400 mb-3">Clips de banco com narração/texto</p><div class="bg-dark-800 rounded-lg p-3 text-sm"><p class="text-pink-400 font-semibold mb-1">Estrutura:</p><p class="text-neutral-300">Hook visual → Storytelling → Produto como solução</p></div><p class="text-xs text-neutral-500 mt-3">Ex: Cenas de estilo de vida + produto</p></div></div></div></section><!-- Seção 4: Workflow Automatizado --><section class="mb-12"><div class="bg-dark-800 rounded-2xl p-8 border border-dark-600"><div class="flex items-center mb-6"><span class="text-4xl mr-4">⚙️</span><div><h2 class="text-2xl font-bold text-neutral-100">Workflow de Produção Automatizada</h2><p class="text-neutral-400">Do roteiro ao vídeo final sem intervenção</p></div></div><!-- Fluxo --><div class="bg-dark-700/50 rounded-xl p-6 mb-6"><div class="space-y-6"><div class="flex items-start"><div class="w-12 h-12 bg-violet-500 rounded-full flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">1</div><div class="flex-1 bg-dark-800 rounded-xl p-4"><h4 class="font-bold text-violet-400">Input: Ideia/Produto</h4><p class="text-sm text-neutral-400">Google Sheets com nome do produto, benefícios, público</p></div></div><div class="flex items-start"><div class="w-12 h-12 bg-pink-500 rounded-full flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">2</div><div class="flex-1 bg-dark-800 rounded-xl p-4"><h4 class="font-bold text-pink-400">n8n: Gera Roteiro</h4><p class="text-sm text-neutral-400">ChatGPT/Claude cria roteiro narrado + prompts de imagem</p></div></div><div class="flex items-start"><div class="w-12 h-12 bg-cyan-500 rounded-full flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">3</div><div class="flex-1 bg-dark-800 rounded-xl p-4"><h4 class="font-bold text-cyan-400">Gera Narração</h4><p class="text-sm text-neutral-400">ElevenLabs ou voz nativa da ferramenta transforma texto em áudio</p></div></div><div class="flex items-start"><div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">4</div><div class="flex-1 bg-dark-800 rounded-xl p-4"><h4 class="font-bold text-emerald-400">Gera/Busca Visual</h4><p class="text-sm text-neutral-400">IA gera imagens ou busca B-roll em Pexels/Pixabay automaticamente</p></div></div><div class="flex items-start"><div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold mr-4 flex-shrink-0">5</div><div class="flex-1 bg-dark-800 rounded-xl p-4"><h4 class="font-bold text-orange-400">Monta Vídeo</h4><p class="text-sm text-neutral-400">kie.ai ou similar combina áudio + visual + legendas</p></div></div><div class="flex items-start"><div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-dark-900 font-bold mr-4 flex-shrink-0">6</div><div class="flex-1 bg-dark-800 rounded-xl p-4"><h4 class="font-bold text-primary">Output: Vídeo Pronto</h4><p class="text-sm text-neutral-400">Upload automático para Google Drive + notificação</p></div></div></div></div><!-- Tempo e custo --><div class="grid md:grid-cols-2 gap-6"><div class="bg-emerald-900/20 p-6 rounded-xl border border-emerald-500/30"><h4 class="font-bold text-emerald-400 mb-3">⏱️ Tempo por Vídeo</h4><ul class="space-y-2 text-sm text-neutral-300"><li class="flex justify-between"><span>Roteiro (IA)</span><span class="text-emerald-400">~30s</span></li><li class="flex justify-between"><span>Narração (TTS)</span><span class="text-emerald-400">~1min</span></li><li class="flex justify-between"><span>Visual (busca/geração)</span><span class="text-emerald-400">~2min</span></li><li class="flex justify-between"><span>Renderização</span><span class="text-emerald-400">~3-5min</span></li><li class="flex justify-between border-t border-dark-600 pt-2 mt-2"><span class="font-bold">Total</span><span class="text-emerald-400 font-bold">~7-8min</span></li></ul></div><div class="bg-violet-900/20 p-6 rounded-xl border border-violet-500/30"><h4 class="font-bold text-violet-400 mb-3">💰 Custo por Vídeo</h4><ul class="space-y-2 text-sm text-neutral-300"><li class="flex justify-between"><span>ChatGPT (roteiro)</span><span class="text-violet-400">~$0.01</span></li><li class="flex justify-between"><span>ElevenLabs (voz)</span><span class="text-violet-400">~$0.50</span></li><li class="flex justify-between"><span>Visual (geração/stock)</span><span class="text-violet-400">~$0-2</span></li><li class="flex justify-between"><span>Renderização (plataforma)</span><span class="text-violet-400">~$1-3</span></li><li class="flex justify-between border-t border-dark-600 pt-2 mt-2"><span class="font-bold">Total</span><span class="text-violet-400 font-bold">$2-6/vídeo</span></li></ul></div></div></div></section><!-- Seção 5: Diferencial para Afiliados --><section class="mb-12"><div class="bg-gradient-to-br from-orange-900/30 to-dark-800 rounded-2xl p-8 border border-orange-500/30"><div class="flex items-center mb-6"><span class="text-4xl mr-4">🎯</span><div><h2 class="text-2xl font-bold text-orange-400">Por Que Faceless é Ideal para Afiliados</h2><p class="text-neutral-400">Escala massiva com custo controlado</p></div></div><div class="grid md:grid-cols-2 gap-6 mb-6"><div class="bg-dark-700/50 rounded-xl p-6"><h3 class="font-bold text-emerald-400 mb-4">✓ Vantagens para Afiliados</h3><ul class="space-y-3 text-sm text-neutral-300"><li class="flex items-start"><span class="text-emerald-400 mr-2">▸</span><span><strong>Múltiplos nichos</strong> - Não está preso à sua imagem</span></li><li class="flex items-start"><span class="text-emerald-400 mr-2">▸</span><span><strong>Múltiplas contas</strong> - Pode ter 5, 10, 20 contas</span></li><li class="flex items-start"><span class="text-emerald-400 mr-2">▸</span><span><strong>Testes rápidos</strong> - Testar produtos sem comprometer marca</span></li><li class="flex items-start"><span class="text-emerald-400 mr-2">▸</span><span><strong>Volume</strong> - 50+ vídeos/dia possível</span></li><li class="flex items-start"><span class="text-emerald-400 mr-2">▸</span><span><strong>Custo fixo baixo</strong> - Paga por vídeo, não por hora</span></li></ul></div><div class="bg-dark-700/50 rounded-xl p-6"><h3 class="font-bold text-orange-400 mb-4">📊 Matemática do Afiliado Faceless</h3><div class="space-y-4 text-sm"><div class="bg-dark-800 rounded-lg p-3"><p class="text-neutral-400">Custo por vídeo:</p><p class="text-xl font-bold text-neutral-100">$5</p></div><div class="bg-dark-800 rounded-lg p-3"><p class="text-neutral-400">Vídeos por dia:</p><p class="text-xl font-bold text-neutral-100">20</p></div><div class="bg-dark-800 rounded-lg p-3"><p class="text-neutral-400">Custo mensal:</p><p class="text-xl font-bold text-neutral-100">$3.000</p></div><div class="bg-orange-900/30 rounded-lg p-3 border border-orange-500/30"><p class="text-neutral-400">Se 1% viraliza e converte:</p><p class="text-xl font-bold text-orange-400">600 vídeos × 1% = 6 virais</p><p class="text-sm text-neutral-400">= Potencial de R$10-50K+ de comissão</p></div></div></div></div><!-- Alerta --><div class="bg-yellow-900/20 p-6 rounded-xl border border-yellow-500/30"><h4 class="font-bold text-yellow-400 mb-3">⚠️ Atenção: Qualidade > Quantidade</h4><p class="text-neutral-300">
+Faceless em escala funciona, mas <strong>não dispense a estratégia</strong>. Vídeos ruins em volume
+não convertem. O diferencial está em roteiros bem feitos, timing de trends e seleção de produtos.
+</p></div></div></section><!-- Seção 6: Ferramentas de Apoio --><section class="mb-12"><div class="bg-dark-800 rounded-2xl p-8 border border-dark-600"><div class="flex items-center mb-6"><span class="text-4xl mr-4">🧰</span><div><h2 class="text-2xl font-bold text-neutral-100">Ferramentas de Apoio</h2><p class="text-neutral-400">Complementos para produção faceless</p></div></div><div class="grid md:grid-cols-3 gap-4"><!-- ElevenLabs --><div class="bg-dark-700/50 rounded-xl p-5"><div class="text-2xl mb-3">🎤</div><h4 class="font-bold text-violet-400 mb-2">ElevenLabs</h4><p class="text-sm text-neutral-400">Vozes ultra-realistas em português. Clonagem de voz disponível.</p></div><!-- Pexels/Pixabay --><div class="bg-dark-700/50 rounded-xl p-5"><div class="text-2xl mb-3">📷</div><h4 class="font-bold text-cyan-400 mb-2">Pexels/Pixabay</h4><p class="text-sm text-neutral-400">Banco de vídeos gratuitos. API disponível para automação.</p></div><!-- Runway --><div class="bg-dark-700/50 rounded-xl p-5"><div class="text-2xl mb-3">🎬</div><h4 class="font-bold text="pink-400" mb-2">Runway ML</h4><p class="text-sm text-neutral-400">Geração de vídeo avançada. Remove fundos, gera cenas.</p></div><!-- Midjourney --><div class="bg-dark-700/50 rounded-xl p-5"><div class="text-2xl mb-3">🎨</div><h4 class="font-bold text-orange-400 mb-2">Midjourney/DALL-E</h4><p class="text-sm text-neutral-400">Geração de imagens para thumbnails e cenas estáticas.</p></div><!-- Descript --><div class="bg-dark-700/50 rounded-xl p-5"><div class="text-2xl mb-3">✂️</div><h4 class="font-bold text-emerald-400 mb-2">Descript</h4><p class="text-sm text-neutral-400">Edição de vídeo baseada em texto. Legendas automáticas.</p></div><!-- Canva --><div class="bg-dark-700/50 rounded-xl p-5"><div class="text-2xl mb-3">🖼️</div><h4 class="font-bold text-blue-400 mb-2">Canva Video</h4><p class="text-sm text-neutral-400">Edição fácil com templates. Bom para iniciantes.</p></div></div></div></section><!-- Resumo Final --><section class="mb-12"><div class="bg-primary/10 rounded-2xl p-8 border border-primary/30"><h2 class="text-2xl font-bold text-primary mb-6 text-center">✅ Checklist de Vídeos Faceless</h2><div class="grid md:grid-cols-2 gap-6 mb-8"><div class="space-y-3"><div class="flex items-center bg-dark-800/50 p-3 rounded-lg"><input type="checkbox" class="mr-3 w-5 h-5 accent-primary"><span class="text-neutral-300">Conta em plataforma de geração</span></div><div class="flex items-center bg-dark-800/50 p-3 rounded-lg"><input type="checkbox" class="mr-3 w-5 h-5 accent-primary"><span class="text-neutral-300">ElevenLabs ou TTS configurado</span></div><div class="flex items-center bg-dark-800/50 p-3 rounded-lg"><input type="checkbox" class="mr-3 w-5 h-5 accent-primary"><span class="text-neutral-300">Fonte de B-roll definida</span></div><div class="flex items-center bg-dark-800/50 p-3 rounded-lg"><input type="checkbox" class="mr-3 w-5 h-5 accent-primary"><span class="text-neutral-300">Templates de roteiro faceless</span></div></div><div class="space-y-3"><div class="flex items-center bg-dark-800/50 p-3 rounded-lg"><input type="checkbox" class="mr-3 w-5 h-5 accent-primary"><span class="text-neutral-300">Workflow n8n/Make montado</span></div><div class="flex items-center bg-dark-800/50 p-3 rounded-lg"><input type="checkbox" class="mr-3 w-5 h-5 accent-primary"><span class="text-neutral-300">Primeiro batch de teste (10 vídeos)</span></div><div class="flex items-center bg-dark-800/50 p-3 rounded-lg"><input type="checkbox" class="mr-3 w-5 h-5 accent-primary"><span class="text-neutral-300">Custo por vídeo calculado</span></div><div class="flex items-center bg-dark-800/50 p-3 rounded-lg"><input type="checkbox" class="mr-3 w-5 h-5 accent-primary"><span class="text-neutral-300">Meta de volume definida</span></div></div></div><div class="text-center"><a href="../index.html" class="inline-flex items-center space-x-2 px-6 py-3 bg-primary text-dark-900 rounded-lg font-bold hover:bg-primary/90 transition-colors"><span>Voltar para o Curso</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></a></div></div></section></main><!-- Footer --><footer class="bg-dark-900 border-t border-dark-700 py-8"><div class="max-w-4xl mx-auto px-4 text-center"><p class="text-neutral-500 text-sm">
+TikTok Shop Academy 2025 - Módulo 4: Vídeos 100% Automatizados (Sem Rosto)
+</p></div></footer><script>
+if (localStorage.getItem('color-theme') === 'light') {
+document.documentElement.classList.remove('dark');
+} else {
+document.documentElement.classList.add('dark');
+}
+</script><script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
     }
-  </script>
-</body>
-</html>
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body></html>
