@@ -1,27 +1,27 @@
-[![arckhe-tiktokshop — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-tiktokshop/)
-
 # arckhe-tiktokshop — ARCKHÉ AI
 
-Conteúdo do ecossistema **ARCKHÉ AI** publicado neste repositório.
+[![arckhe-tiktokshop](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-tiktokshop/)
 
-**URL:** https://linnoff88-dev.github.io/arckhe-tiktokshop/
+**Conteúdo completo:** [https://linnoff88-dev.github.io/arckhe-tiktokshop/](https://linnoff88-dev.github.io/arckhe-tiktokshop/)
 
-## Estrutura
+## O que há neste repositório
 
-| Pasta | Conteúdo |
-|---|---|
-| `.bmad-core/` | Conteúdo publicado |
-| `.claude/` | Conteúdo publicado |
-| `Ref/` | Conteúdo publicado |
-| `curso/` | Conteúdo publicado |
-| `doc/` | Conteúdo publicado |
-| `trilhas/` | Conteúdo publicado |
+- `Ref`
+- `curso`
+- `doc`
+- `index.html`
+- `package-lock.json`
+- `package.json`
+- `trilhas`
 
-## Navegação
+## Na mesma família (N10)
 
-- [Página publicada](https://linnoff88-dev.github.io/arckhe-tiktokshop/)
-- [Repositório](https://github.com/linnoff88-dev/arckhe-tiktokshop)
+Outros projetos do núcleo **N10** — Negócios / Marketing / Consultoria com IA:
+
+- [club-portal](https://linnoff88-dev.github.io/arckhe-club-portal/guia/)
+- [crie-seu-metodo](https://linnoff88-dev.github.io/arckhe-crie-seu-metodo/guia/)
+- [confere-credito](https://linnoff88-dev.github.io/arckhe-confere-credito/guia/)
 
 ---
 
-ARCKHÉ AI · [linnoff88-dev/arckhe-tiktokshop](https://github.com/linnoff88-dev/arckhe-tiktokshop)
+ARCKHÉ AI · [arckhe-tiktokshop](https://github.com/linnoff88-dev/arckhe-tiktokshop)
